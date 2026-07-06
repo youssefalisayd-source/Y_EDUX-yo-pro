@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Y_EDUX</title>
+<script>
+  // GitHub Pages SPA redirect: preserve the requested hash route and bounce to index.html
+  (function () {
+    var path = window.location.pathname;
+    var repo = path.split('/')[1] || '';
+    var base = repo ? '/' + repo + '/' : '/';
+    var route = window.location.hash || '#/';
+    window.location.replace(base + 'index.html' + route);
+  })();
+</script>
+</head>
+<body></body>
+</html>

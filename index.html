@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0A1128" />
+    <meta name="description" content="Y_EDUX — منصة تعليمية احترافية للدراسات الاجتماعية للمرحلة الإعدادية والتاريخ للمرحلة الثانوية." />
+    <meta name="author" content="Youssef Ali" />
+    <meta property="og:title" content="Y_EDUX — منصة التاريخ والدراسات الذكية" />
+    <meta property="og:type" content="website" />
+    <title>Y_EDUX | منصة التاريخ والدراسات الذكية</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+    <a href="#view-outlet" class="skip-link">تخطّي إلى المحتوى</a>
+
+    <!-- Global progress bar -->
+    <div id="global-progress" class="global-progress" aria-hidden="true"><span></span></div>
+
+    <!-- Toast notifications -->
+    <div id="toast-stack" class="toast-stack" role="region" aria-live="polite" aria-label="الإشعارات"></div>
+
+    <!-- Boot splash -->
+    <div id="app-boot" class="app-boot" role="status" aria-label="جارٍ التحميل">
+        <div class="app-boot__mark">
+            <span class="app-boot__logo">Y<span class="accent">_</span>EDUX</span>
+            <div class="app-boot__ring"><i></i><i></i><i></i></div>
+            <p class="app-boot__tag">جارٍ تجهيز بيئة التعلّم…</p>
+        </div>
+    </div>
+
+    <!-- ===================== HEADER ===================== -->
+    <header id="app-header" class="app-header" data-elevated="false">
+        <div class="container app-header__inner">
+            <a href="#/" class="brand" data-route-link aria-label="Y_EDUX">
+                <span class="brand__glyph" aria-hidden="true">⚜</span>
+                <span class="brand__word">Y<span class="accent">_</span>EDUX</span>
+            </a>
+
+            <nav class="nav" aria-label="التنقل الرئيسي">
+                <a href="#/" class="nav__link magnetic" data-route-link>الرئيسية</a>
+                <a href="#/lessons" class="nav__link magnetic" data-route-link>الدروس</a>
+                <a href="#/timeline" class="nav__link magnetic" data-route-link>حائط الزمن</a>
+                <a href="#/parent" class="nav__link magnetic" data-route-link>متابعة ولي الأمر</a>
+                <a href="#/about" class="nav__link magnetic" data-route-link>عن المنصة</a>
+            </nav>
+
+            <div class="app-header__actions">
+                <button id="theme-toggle" class="icon-btn magnetic" type="button" aria-label="تبديل السمة">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.5" y1="4.5" x2="6.6" y2="6.6"/><line x1="17.4" y1="17.4" x2="19.5" y2="19.5"/><line x1="4.5" y1="19.5" x2="6.6" y2="17.4"/><line x1="17.4" y1="6.6" x2="19.5" y2="4.5"/></g></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="currentColor"/></svg>
+                </button>
+
+                <button id="open-chatbot" class="icon-btn magnetic" type="button" aria-label="المساعد الذكي">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H9l-4 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9" cy="9.5" r="1" fill="currentColor"/><circle cx="12" cy="9.5" r="1" fill="currentColor"/><circle cx="15" cy="9.5" r="1" fill="currentColor"/></svg>
+                </button>
+
+                <button id="btn-login" class="btn btn--ghost magnetic" type="button" data-auth-guest data-open-auth="login">دخول</button>
+                <button id="btn-register" class="btn btn--gold magnetic" type="button" data-auth-guest data-open-auth="register">إنشاء حساب</button>
+
+                <div class="user-menu" data-auth-user hidden>
+                    <button class="user-menu__trigger magnetic" type="button" aria-haspopup="true" aria-expanded="false">
+                        <span class="avatar" data-user-initial>ي</span>
+                        <span class="user-menu__name" data-user-name>مستخدم</span>
+                    </button>
+                    <div class="user-menu__dropdown" role="menu">
+                        <a href="#/dashboard" class="user-menu__item" role="menuitem" data-route-link>لوحتي</a>
+                        <a href="#/admin" class="user-menu__item" role="menuitem" data-route-link data-role-only="admin" hidden>مركز التحكم</a>
+                        <button class="user-menu__item user-menu__item--danger" role="menuitem" type="button" id="btn-logout">تسجيل الخروج</button>
+                    </div>
+                </div>
+
+                <button id="nav-burger" class="nav-burger" type="button" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobile-nav" class="mobile-nav" aria-hidden="true">
+        <nav class="mobile-nav__list" aria-label="قائمة الجوال">
+            <a href="#/" class="mobile-nav__link" data-route-link>الرئيسية</a>
+            <a href="#/lessons" class="mobile-nav__link" data-route-link>الدروس</a>
+            <a href="#/timeline" class="mobile-nav__link" data-route-link>حائط الزمن</a>
+            <a href="#/parent" class="mobile-nav__link" data-route-link>متابعة ولي الأمر</a>
+            <a href="#/about" class="mobile-nav__link" data-route-link>عن المنصة</a>
+            <a href="#/dashboard" class="mobile-nav__link" data-route-link data-auth-user hidden>لوحتي</a>
+        </nav>
+    </div>
+
+    <!-- ===================== VIEW OUTLET ===================== -->
+    <main id="view-outlet" class="view-outlet" tabindex="-1">
+
+        <!-- HOME -->
+        <section class="view view--home" data-view="home">
+            <div class="hero">
+                <div class="hero__bg" aria-hidden="true"><span class="hero__orb hero__orb--1"></span><span class="hero__orb hero__orb--2"></span><span class="hero__grid"></span></div>
+                <div class="container hero__inner">
+                    <div class="hero__content" data-reveal>
+                        <span class="eyebrow">منصة تعليمية من الجيل القادم</span>
+                        <h1 class="hero__title">تعلّم <span class="grad-text">التاريخ</span> والدراسات<br />بأسلوبٍ يصنع الفهم لا الحفظ</h1>
+                        <p class="hero__lede">منصة <strong>Y_EDUX</strong> تقدّم الدراسات الاجتماعية للمرحلة الإعدادية والتاريخ للمرحلة الثانوية عبر دروس تفاعلية، وحائط زمنٍ حيّ، واختبارات ذكية، ومتابعة دقيقة لأولياء الأمور.</p>
+                        <div class="hero__cta">
+                            <button class="btn btn--gold btn--lg magnetic" data-auth-guest data-open-auth="register">ابدأ التعلّم الآن</button>
+                            <a href="#/lessons" class="btn btn--outline btn--lg magnetic" data-route-link>تصفّح الدروس</a>
+                        </div>
+                        <ul class="hero__stats">
+                            <li><b data-count="120">0</b><span>درس تفاعلي</span></li>
+                            <li><b data-count="6">0</b><span>صفوف دراسية</span></li>
+                            <li><b data-count="98">0</b><span>% رضا الطلاب</span></li>
+                        </ul>
+                    </div>
+                    <div class="hero__visual" data-reveal aria-hidden="true">
+                        <div class="hero__card glass">
+                            <div class="hero__card-head"><span class="dot dot--gold"></span> درس اليوم</div>
+                            <h3>الحضارة المصرية القديمة</h3>
+                            <div class="progress"><span style="width:72%"></span></div>
+                            <div class="hero__mini-timeline"><i data-y="3200 ق.م"></i><i data-y="2686 ق.م"></i><i data-y="1550 ق.م"></i><i data-y="332 ق.م"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container section">
+                <header class="section__head" data-reveal><span class="eyebrow">لماذا Y_EDUX؟</span><h2 class="section__title">تجربة تعليمية متكاملة</h2></header>
+                <div class="feature-grid">
+                    <article class="feature-card" data-reveal><div class="feature-card__icon">📜</div><h3>دروس منظّمة بعمق</h3><p>محتوى ثري لكل صف دراسي مع فيديوهات مدمجة وتحميل كسول لأداء فائق.</p></article>
+                    <article class="feature-card" data-reveal><div class="feature-card__icon">🕰️</div><h3>حائط الزمن التفاعلي</h3><p>خط زمني يقرأ أحداث الدرس وتواريخه ويربطها بالنص مباشرة.</p></article>
+                    <article class="feature-card" data-reveal><div class="feature-card__icon">🎯</div><h3>اختبارات محفّزة</h3><p>عدّاد زمني، تغذية راجعة فورية، واحتفال بالنجاح — تعلّم يشبه اللعب.</p></article>
+                    <article class="feature-card" data-reveal><div class="feature-card__icon">👨‍👩‍👧</div><h3>برج متابعة ولي الأمر</h3><p>تقارير أداء دقيقة وربط مباشر عبر واتساب للتواصل الفوري.</p></article>
+                </div>
+            </div>
+
+            <div class="container section">
+                <header class="section__head" data-reveal><span class="eyebrow">المراحل الدراسية</span><h2 class="section__title">اختر مسارك</h2></header>
+                <div class="stage-grid">
+                    <a href="#/lessons?stage=prep" class="stage-card magnetic" data-route-link data-reveal><span class="stage-card__tag">المرحلة الإعدادية</span><h3>الدراسات الاجتماعية</h3><p>الصفوف: الأول، الثاني، الثالث الإعدادي</p><span class="stage-card__go">ابدأ &larr;</span></a>
+                    <a href="#/lessons?stage=secondary" class="stage-card stage-card--gold magnetic" data-route-link data-reveal><span class="stage-card__tag">المرحلة الثانوية</span><h3>التاريخ</h3><p>الصفوف: الأول، الثاني، الثالث الثانوي</p><span class="stage-card__go">ابدأ &larr;</span></a>
+                </div>
+            </div>
+
+            <div class="container section">
+                <div class="cta-banner glass" data-reveal>
+                    <div><h2>جاهز لرحلة تعليمية استثنائية؟</h2><p>انضم لآلاف الطلاب وابدأ أول درس مجاناً اليوم.</p></div>
+                    <button class="btn btn--gold btn--lg magnetic" data-auth-guest data-open-auth="register">أنشئ حسابك المجاني</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- LESSONS -->
+        <section class="view" data-view="lessons" hidden>
+            <div class="container section">
+                <header class="page-head" data-reveal>
+                    <div><span class="eyebrow">مكتبة الدروس</span><h1 class="page-title">استكشف الدروس</h1></div>
+                    <div class="filters">
+                        <div class="seg" role="tablist" aria-label="المرحلة">
+                            <button class="seg__btn is-active" role="tab" data-filter-stage="all">الكل</button>
+                            <button class="seg__btn" role="tab" data-filter-stage="prep">إعدادي</button>
+                            <button class="seg__btn" role="tab" data-filter-stage="secondary">ثانوي</button>
+                        </div>
+                        <div class="search-field">
+                            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            <input type="search" id="lesson-search" placeholder="ابحث عن درس…" aria-label="بحث الدروس" />
+                        </div>
+                    </div>
+                </header>
+
+                <div class="lesson-grid" id="lessons-skeleton" aria-hidden="true">
+                    <div class="lesson-card skeleton-card"><div class="sk sk--thumb"></div><div class="sk sk--line"></div><div class="sk sk--line sk--short"></div></div>
+                    <div class="lesson-card skeleton-card"><div class="sk sk--thumb"></div><div class="sk sk--line"></div><div class="sk sk--line sk--short"></div></div>
+                    <div class="lesson-card skeleton-card"><div class="sk sk--thumb"></div><div class="sk sk--line"></div><div class="sk sk--line sk--short"></div></div>
+                    <div class="lesson-card skeleton-card"><div class="sk sk--thumb"></div><div class="sk sk--line"></div><div class="sk sk--line sk--short"></div></div>
+                    <div class="lesson-card skeleton-card"><div class="sk sk--thumb"></div><div class="sk sk--line"></div><div class="sk sk--line sk--short"></div></div>
+                    <div class="lesson-card skeleton-card"><div class="sk sk--thumb"></div><div class="sk sk--line"></div><div class="sk sk--line sk--short"></div></div>
+                </div>
+                <div class="lesson-grid" id="lessons-grid" hidden></div>
+                <div class="empty-state" id="lessons-empty" hidden><div class="empty-state__art">🗂️</div><h3>لا توجد دروس مطابقة</h3><p>جرّب تغيير المرحلة أو كلمة البحث.</p></div>
+            </div>
+        </section>
+
+        <!-- SINGLE LESSON -->
+        <section class="view" data-view="lesson" hidden>
+            <div class="container lesson-layout">
+                <article class="lesson-body">
+                    <nav class="breadcrumb" aria-label="مسار التصفح"><a href="#/lessons" data-route-link>الدروس</a> <span>/</span> <span data-lesson-crumb>الدرس</span></nav>
+                    <header class="lesson-head"><span class="chip" data-lesson-grade>الصف</span><h1 data-lesson-title>عنوان الدرس</h1><p class="lesson-sub" data-lesson-sub>وصف مختصر للدرس</p></header>
+                    <div class="video-frame" data-lesson-video><div class="video-frame__placeholder">▶ سيتم تحميل الفيديو</div></div>
+                    <section class="chrono" aria-label="حائط الزمن التفاعلي">
+                        <div class="chrono__head"><h2>🕰️ حائط الزمن التفاعلي</h2><span class="chrono__hint">مرّر لاستكشاف الأحداث</span></div>
+                        <div class="chrono__track" id="chrono-track" role="list"></div>
+                    </section>
+                    <div class="lesson-content" id="lesson-content"></div>
+                    <div class="lesson-actions"><button class="btn btn--gold btn--lg magnetic" id="start-quiz-btn">ابدأ اختبار الدرس</button></div>
+                </article>
+                <aside class="lesson-aside">
+                    <div class="aside-card glass"><h3>تقدّمك في الدرس</h3><div class="ring-progress" data-progress="0"><span>0%</span></div><ul class="aside-list"><li><span>الوقت المنقضي</span><b data-elapsed>00:00</b></li><li><span>الحالة</span><b data-lesson-status>قيد المتابعة</b></li></ul></div>
+                    <div class="aside-card glass"><h3>محاور الدرس</h3><ol class="toc" id="lesson-toc"></ol></div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="view" data-view="dashboard" hidden>
+            <div class="container section">
+                <header class="page-head" data-reveal>
+                    <div><span class="eyebrow">لوحة الطالب</span><h1 class="page-title">مرحباً، <span data-user-name>طالبنا</span> 👋</h1></div>
+                    <div class="tracking-id-badge" title="معرّف المتابعة"><span>معرّف المتابعة</span><code data-tracking-id>—————</code><button class="icon-btn icon-btn--sm" id="copy-tracking" aria-label="نسخ">⧉</button></div>
+                </header>
+                <div class="kpi-grid">
+                    <div class="kpi glass"><span class="kpi__label">الدروس المكتملة</span><b class="kpi__value" data-kpi="completed">0</b></div>
+                    <div class="kpi glass"><span class="kpi__label">متوسط الدرجات</span><b class="kpi__value" data-kpi="avg">0%</b></div>
+                    <div class="kpi glass"><span class="kpi__label">اختبارات مجتازة</span><b class="kpi__value" data-kpi="quizzes">0</b></div>
+                    <div class="kpi glass"><span class="kpi__label">سلسلة الأيام</span><b class="kpi__value" data-kpi="streak">0</b></div>
+                </div>
+                <div class="dash-cols">
+                    <div class="panel glass"><h3>واصل التعلّم</h3><div id="continue-list" class="continue-list"></div></div>
+                    <div class="panel glass"><h3>آخر النتائج</h3><div id="recent-scores" class="recent-scores"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN CMS -->
+        <section class="view" data-view="admin" data-role-only="admin" hidden>
+            <div class="container section">
+                <header class="page-head" data-reveal>
+                    <div><span class="eyebrow">مركز التحكم — الأستاذ يوسف علي</span><h1 class="page-title">لوحة النشر والإدارة</h1></div>
+                    <div class="admin-tabs seg" role="tablist"><button class="seg__btn is-active" data-admin-tab="publish">نشر درس</button><button class="seg__btn" data-admin-tab="manage">إدارة الدروس</button><button class="seg__btn" data-admin-tab="students">الطلاب</button></div>
+                </header>
+                <div class="admin-pane" data-admin-pane="publish">
+                    <form id="lesson-form" class="cms-form glass" novalidate>
+                        <div class="cms-form__grid">
+                            <label class="field"><span>المرحلة</span><select name="stage" required><option value="">اختر المرحلة</option><option value="prep">إعدادي</option><option value="secondary">ثانوي</option></select><em class="field__err" data-err></em></label>
+                            <label class="field"><span>الصف</span><select name="grade" required><option value="">اختر الصف</option><option value="p1">الأول الإعدادي</option><option value="p2">الثاني الإعدادي</option><option value="p3">الثالث الإعدادي</option><option value="s1">الأول الثانوي</option><option value="s2">الثاني الثانوي</option><option value="s3">الثالث الثانوي</option></select><em class="field__err" data-err></em></label>
+                        </div>
+                        <label class="field"><span>عنوان الدرس</span><input type="text" name="title" placeholder="مثال: الحضارة المصرية القديمة" required maxlength="120" /><em class="field__err" data-err></em></label>
+                        <label class="field"><span>العنوان الفرعي</span><input type="text" name="subtitle" placeholder="وصف موجز" maxlength="160" /></label>
+                        <label class="field"><span>رابط الفيديو (YouTube / Vimeo)</span><input type="url" name="videoUrl" placeholder="https://…" /><em class="field__err" data-err></em></label>
+                        <label class="field"><span>محتوى الدرس</span><div class="rich-toolbar" aria-hidden="true"><button type="button" data-cmd="bold"><b>B</b></button><button type="button" data-cmd="italic"><i>I</i></button><button type="button" data-cmd="h2">H2</button><button type="button" data-cmd="ul">•</button></div><textarea name="content" rows="8" placeholder="اكتب المحتوى الكامل للدرس…" required></textarea><em class="field__err" data-err></em></label>
+                        <div class="quiz-builder"><div class="quiz-builder__head"><h3>مولّد الاختبار</h3><button type="button" class="btn btn--outline btn--sm" id="add-question">+ إضافة سؤال</button></div><div id="questions-wrap" class="questions-wrap"></div></div>
+                        <div class="cms-form__foot"><button type="button" class="btn btn--ghost" id="preview-lesson">معاينة</button><button type="submit" class="btn btn--gold btn--lg" id="publish-lesson">🚀 نشر مباشر</button></div>
+                    </form>
+                </div>
+                <div class="admin-pane" data-admin-pane="manage" hidden><div class="table-wrap glass"><table class="data-table"><thead><tr><th>العنوان</th><th>المرحلة</th><th>الصف</th><th>التاريخ</th><th>إجراءات</th></tr></thead><tbody id="manage-tbody"></tbody></table></div></div>
+                <div class="admin-pane" data-admin-pane="students" hidden><div class="table-wrap glass"><table class="data-table"><thead><tr><th>الاسم</th><th>معرّف المتابعة</th><th>الإكمال</th><th>المتوسط</th></tr></thead><tbody id="students-tbody"></tbody></table></div></div>
+            </div>
+        </section>
+
+        <!-- PARENT WATCHTOWER -->
+        <section class="view" data-view="parent" hidden>
+            <div class="container section">
+                <header class="section__head" data-reveal><span class="eyebrow">برج متابعة ولي الأمر</span><h1 class="page-title">تابع أداء ابنك لحظة بلحظة</h1></header>
+                <form id="parent-lookup" class="lookup glass" novalidate>
+                    <label class="field"><span>معرّف متابعة الطالب (12 خانة)</span><input type="text" name="trackingId" placeholder="XXXX-XXXX-XXXX" maxlength="14" required /><em class="field__err" data-err></em></label>
+                    <button type="submit" class="btn btn--gold btn--lg">عرض التقرير</button>
+                </form>
+                <div id="parent-report" class="parent-report" hidden>
+                    <div class="report-head glass">
+                        <div><span class="eyebrow">تقرير الأداء</span><h2 data-report-name>اسم الطالب</h2><p data-report-grade>الصف</p></div>
+                        <button class="btn btn--whatsapp" id="whatsapp-bridge"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Z" fill="currentColor"/></svg> إرسال تقرير عبر واتساب</button>
+                    </div>
+                    <div class="report-grid">
+                        <div class="report-card glass"><h3>نسبة إكمال المنهج</h3><div class="big-progress"><div class="big-progress__bar" data-report-completion style="width:0%"></div></div><span class="big-progress__label" data-report-completion-label>0%</span></div>
+                        <div class="report-card glass"><h3>متوسط الدرجات</h3><div class="ring-progress" data-progress="0"><span>0%</span></div></div>
+                    </div>
+                    <div class="report-card glass"><h3>أداء آخر 10 اختبارات</h3><div class="bar-chart" id="parent-chart" role="img" aria-label="مخطط أداء الاختبارات"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIMELINE -->
+        <section class="view" data-view="timeline" hidden>
+            <div class="container section">
+                <header class="section__head" data-reveal><span class="eyebrow">حائط الزمن</span><h1 class="page-title">رحلة عبر التاريخ</h1></header>
+                <div class="chrono chrono--full"><div class="chrono__track" id="global-chrono-track" role="list"></div></div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="view" data-view="about" hidden>
+            <div class="container section about">
+                <header class="section__head" data-reveal><span class="eyebrow">عن المنصة</span><h1 class="page-title">Y_EDUX</h1></header>
+                <div class="about__card glass" data-reveal>
+                    <p>منصة تعليمية متخصصة في الدراسات الاجتماعية للمرحلة الإعدادية والتاريخ للمرحلة الثانوية.</p>
+                    <p><strong>المؤسس والمالك:</strong> الأستاذ / يوسف علي</p>
+                    <div class="about__contact">
+                        <a class="btn btn--whatsapp" href="https://wa.me/201034288343" target="_blank" rel="noopener">واتساب</a>
+                        <a class="btn btn--outline" href="https://www.facebook.com/MR.Youssef.ali.sayed" target="_blank" rel="noopener">فيسبوك</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 404 -->
+        <section class="view" data-view="notfound" hidden>
+            <div class="container section not-found"><div class="not-found__code">404</div><h1>الصفحة غير موجودة</h1><p>ربما انتقلت أو حذفت.</p><a href="#/" class="btn btn--gold" data-route-link>العودة للرئيسية</a></div>
+        </section>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="app-footer">
+        <div class="container app-footer__inner">
+            <div class="app-footer__brand"><span class="brand__word">Y<span class="accent">_</span>EDUX</span><p>منصة التاريخ والدراسات الذكية.</p></div>
+            <nav class="app-footer__nav" aria-label="روابط التذييل"><a href="#/lessons" data-route-link>الدروس</a><a href="#/timeline" data-route-link>حائط الزمن</a><a href="#/parent" data-route-link>ولي الأمر</a><a href="#/about" data-route-link>عن المنصة</a></nav>
+            <div class="app-footer__social"><a href="https://wa.me/201034288343" target="_blank" rel="noopener">واتساب</a><a href="https://www.facebook.com/MR.Youssef.ali.sayed" target="_blank" rel="noopener">فيسبوك</a></div>
+        </div>
+        <div class="app-footer__legal"><p>جميع الحقوق والملكية الفكرية محفوظة لمنصة Y_EDUX &copy; 2026 | فكرة، تصميم، وتطوير الأستاذ يوسف علي</p></div>
+    </footer>
+
+    <!-- ===================== AUTH MODAL ===================== -->
+    <div id="auth-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <div class="modal__overlay" data-close-modal></div>
+        <div class="modal__panel glass" role="document">
+            <button class="modal__close" data-close-modal aria-label="إغلاق">✕</button>
+            <div class="auth-switch seg"><button class="seg__btn is-active" data-auth-mode="login">دخول</button><button class="seg__btn" data-auth-mode="register">حساب جديد</button></div>
+            <h2 id="auth-title" class="modal__title">مرحباً بعودتك</h2>
+            <form id="auth-form" class="auth-form" novalidate>
+                <label class="field" data-auth-register hidden><span>الاسم الكامل</span><input type="text" name="name" autocomplete="name" /><em class="field__err" data-err></em></label>
+                <label class="field" data-auth-register hidden><span>رقم الهاتف</span><input type="tel" name="phone" inputmode="tel" autocomplete="tel" /><em class="field__err" data-err></em></label>
+                <label class="field"><span>البريد الإلكتروني</span><input type="email" name="email" autocomplete="email" required /><em class="field__err" data-err></em></label>
+                <label class="field"><span>كلمة المرور</span><input type="password" name="password" autocomplete="current-password" required minlength="6" /><em class="field__err" data-err></em></label>
+                <label class="field" data-auth-register hidden><span>نوع الحساب</span><select name="role"><option value="student">طالب</option><option value="parent">ولي أمر</option></select></label>
+                <button type="submit" class="btn btn--gold btn--lg btn--block" id="auth-submit">دخول</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================== QUIZ MODAL ===================== -->
+    <div id="quiz-modal" class="modal modal--full" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+        <div class="modal__overlay"></div>
+        <div class="modal__panel quiz-panel glass" role="document">
+            <div class="quiz-top">
+                <h2 id="quiz-title" class="quiz-top__title">اختبار الدرس</h2>
+                <div class="quiz-timer" id="quiz-timer"><svg viewBox="0 0 36 36" width="44" height="44"><circle class="quiz-timer__bg" cx="18" cy="18" r="16"/><circle class="quiz-timer__fg" id="quiz-timer-ring" cx="18" cy="18" r="16"/></svg><span id="quiz-timer-num">30</span></div>
+                <button class="modal__close" data-close-quiz aria-label="إغلاق">✕</button>
+            </div>
+            <div class="quiz-progress"><div class="quiz-progress__bar" id="quiz-progress-bar" style="width:0%"></div></div>
+            <div class="quiz-stage" id="quiz-stage"></div>
+            <div class="quiz-foot"><span id="quiz-counter">1 / 5</span><button class="btn btn--gold" id="quiz-next">التالي</button></div>
+            <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+        </div>
+    </div>
+
+    <!-- ===================== CHATBOT DRAWER ===================== -->
+    <aside id="chatbot-drawer" class="drawer" aria-hidden="true">
+        <div class="drawer__overlay" data-close-drawer></div>
+        <div class="drawer__panel glass" role="dialog" aria-modal="true" aria-labelledby="chatbot-title">
+            <header class="drawer__head"><h2 id="chatbot-title">🤖 المساعد الذكي</h2><button class="modal__close" data-close-drawer aria-label="إغلاق">✕</button></header>
+            <div class="chat-log" id="chat-log"><div class="chat-msg chat-msg--bot">مرحباً! أنا مساعد Y_EDUX. كيف أساعدك اليوم؟</div></div>
+            <form class="chat-input" id="chat-form"><input type="text" id="chat-text" placeholder="اكتب سؤالك…" aria-label="رسالة" /><button type="submit" class="btn btn--gold" aria-label="إرسال">↑</button></form>
+        </div>
+    </aside>
+
+    <!-- ===================== SCRIPTS (Phase 2) ===================== -->
+    <script>
+  document.documentElement.classList.add('js-ready');
+  window.__YEDUX_BOOTED__ = false;
+  window.__yeduxBooted = function () { window.__YEDUX_BOOTED__ = true; };
+  window.addEventListener('DOMContentLoaded', function () {
+    setTimeout(function () {
+      if (window.__YEDUX_BOOTED__) return;
+      var el = document.getElementById('app-boot');
+      if (!el || getComputedStyle(el).display === 'none') return;
+      el.innerHTML =
+        '<div style="max-width:520px;margin:auto;padding:28px;text-align:center;font-family:Tajawal,Cairo,system-ui,sans-serif;color:#F4F7F6;direction:rtl">' +
+        '<div style="font-size:44px;margin-bottom:8px">⚠️</div>' +
+        '<h2 style="margin:0 0 10px;font-size:20px;color:#D4AF37">تعذّر اكتمال تحميل الموقع</h2>' +
+        '<p style="margin:0 0 14px;line-height:1.9;font-size:15px;opacity:.9">الأسباب الأكثر شيوعاً:</p>' +
+        '<ul style="text-align:right;line-height:2;font-size:14px;opacity:.9;margin:0 auto 18px;max-width:450px">' +
+        '<li>لم يُرفع مجلد <b>js</b> كاملاً على GitHub (يجب أن يحتوي على 12 ملف).</li>' +
+        '<li>الملفات موضوعة داخل مجلد فرعي بدل المستوى الأعلى.</li>' +
+        '<li>لم تكتمل عملية النشر بعد — انتظر دقيقة ثم أعد المحاولة.</li>' +
+        '</ul>' +
+        '<button onclick="location.reload()" style="background:#D4AF37;color:#0A1128;border:0;border-radius:10px;padding:12px 26px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">إعادة المحاولة</button>' +
+        '</div>';
+    }, 10000);
+  });
+</script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
